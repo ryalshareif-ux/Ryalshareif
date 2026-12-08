@@ -1,0 +1,6 @@
+{
+  "name": "حُماة الكوكب: موارد الأرض والحفاظ عليها",
+  "description": "لعبة علوم تفاعلية ثلاثية الأبعاد لطلاب الصف السادس الابتدائي لتعلم موارد الأرض المتجددة وغير المتجددة وطرق الحفاظ عليها.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cairo', system-ui, -apple-system, sans-serif;
+    --font-body: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-body);
+    direction: rtl;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Tactile 3D game surfaces inspired by bright Pixar-style educational games */
+.game-panel-3d {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 249, 255, 0.96) 100%);
+  border: 2px solid rgba(186, 230, 253, 0.95);
+  box-shadow:
+    0 12px 28px -8px rgba(14, 116, 144, 0.16),
+    0 4px 0 0 rgba(125, 211, 252, 0.65),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
+}
+
+.game-btn-primary {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  border: 2px solid #34d399;
+  box-shadow:
+    0 5px 0 0 #047857,
+    0 10px 22px -4px rgba(5, 150, 105, 0.42),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease;
+}
+
+.game-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+  box-shadow:
+    0 7px 0 0 #047857,
+    0 14px 26px -4px rgba(5, 150, 105, 0.48),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+.game-btn-primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 2px 0 0 #047857,
+    0 4px 10px -2px rgba(5, 150, 105, 0.35);
+}
+
+.game-btn-sky {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  border: 2px solid #7dd3fc;
+  box-shadow:
+    0 4px 0 0 #0369a1,
+    0 8px 18px -4px rgba(2, 132, 199, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.game-btn-sky:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 0 #0369a1,
+    0 12px 22px -4px rgba(2, 132, 199, 0.42),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+.game-btn-sky:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 0 #0369a1;
+}
+
+.game-btn-amber {
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+  border: 2px solid #fde68a;
+  box-shadow:
+    0 4px 0 0 #b45309,
+    0 8px 18px -4px rgba(217, 119, 6, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.game-btn-amber:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.game-btn-amber:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 0 #b45309;
+}
+
+.game-card-tile {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  border: 2px solid #bae6fd;
+  box-shadow:
+    0 5px 0 0 #cbd5e1,
+    0 10px 18px -8px rgba(15, 23, 42, 0.14);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.game-card-tile:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #38bdf8;
+  box-shadow:
+    0 7px 0 0 #7dd3fc,
+    0 14px 22px -8px rgba(2, 132, 199, 0.22);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
